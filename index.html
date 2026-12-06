@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Absensi Siswa MPLB 2 - Kelompok 5</title>
+<style>
+:root{--bg:#e8f0ed;--grid:rgba(31,111,92,.08);--card:#fff;--tx:#14302a;--mut:#5a756d;--ln:#d3e0da;--ac:#1f6f5c;--soft:#eef5f2;
+--ok:#2e9e6b;--late:#d9822b;--none:#8a97a3;--err:#d1495b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1714;--grid:rgba(79,195,161,.07);--card:#14231e;--tx:#e6f0ec;--mut:#92aaa2;--ln:#27403a;--ac:#4fc3a1;--soft:#1b2e28}}
+:root[data-theme="dark"]{--bg:#0c1714;--grid:rgba(79,195,161,.07);--card:#14231e;--tx:#e6f0ec;--mut:#92aaa2;--ln:#27403a;--ac:#4fc3a1;--soft:#1b2e28}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--tx);font:16px/1.5 "Trebuchet MS",Verdana,sans-serif;
+background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/26px 26px,var(--bg)}
+.hero{background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.18),transparent 45%),radial-gradient(circle at 10% 110%,rgba(217,162,27,.45),transparent 50%),linear-gradient(135deg,#0b2f3a,#1f6f5c);color:#fff;padding:24px 16px 56px;border-radius:0 0 28px 28px}
+.hero div{max-width:640px;margin:0 auto}
+.hero h1{font-size:1.45rem;margin:0;line-height:1.2}
+.hero p{margin:2px 0 0;opacity:.88}
+.hero .kel{display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);padding:2px 12px;border-radius:99px;font-size:.85rem}
+main{max-width:640px;margin:-34px auto 0;padding:0 16px 28px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(11,47,58,.12)}
+h2{font-size:1.1rem;margin:0 0 10px}
+label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 5px}
+input,select,textarea,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:9px;padding:11px 12px}
+input,select,textarea{width:100%}
+textarea{min-height:110px;resize:vertical}
+button{cursor:pointer}
+button.pri{background:var(--ac);color:#fff;border-color:var(--ac);width:100%;margin-top:12px;font-weight:700}
+button.sm{padding:7px 12px;font-size:.88rem}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.menu{display:grid;gap:12px}
+.pilih{display:block;text-align:left;padding:18px;width:100%;border-radius:14px;text-decoration:none;color:var(--tx)}
+.pilih b{display:block;font-size:1.1rem}
+.pilih span{color:var(--mut);font-size:.9rem}
+.jam{font-size:2.4rem;font-weight:700;text-align:center;letter-spacing:1px;margin:0}
+.tgl{text-align:center;color:var(--mut);margin:0 0 6px}
+.info{text-align:center;color:var(--mut);font-size:.9rem;margin:0 0 4px}
+.hasil{border-radius:12px;padding:16px;margin-top:14px;color:#fff;text-align:center}
+.hasil.ok{background:var(--ok)}.hasil.late{background:var(--late)}.hasil.err{background:var(--err)}.hasil.sudah{background:var(--none)}
+.hasil b{display:block;font-size:1.25rem}
+.back{background:none;border:0;color:var(--ac);padding:4px 0;margin-bottom:6px;font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.tabs button{padding:9px 4px;font-size:.9rem;font-weight:700}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:12px 0}
+.sum div{border-radius:10px;padding:10px 2px;color:#fff;font-weight:700;font-size:1.3rem}
+.sum small{display:block;font-weight:400;font-size:.75rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:8px;border-bottom:1px solid var(--ln);text-align:left}
+.bd{color:#fff;font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.bd.ok{background:var(--ok)}.bd.late{background:var(--late)}.bd.none{background:var(--none)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.li button{border:0;background:none;color:var(--mut);padding:4px 8px}
+.msg{min-height:1.4em;font-size:.9rem;margin:8px 0 0;color:var(--ok)}.msg.err{color:var(--err)}
+.kosong{color:var(--mut);text-align:center;padding:10px}
+.hide{display:none}
+.note{color:var(--mut);font-size:.82rem;margin:10px 0 0}
+</style>
+</head>
+<body>
+<header class="hero"><div>
+  <h1>Absensi Siswa MPLB 2</h1>
+  <p>SMK Putra Pelita Tenjolaya</p>
+  <span class="kel">Kelompok 5</span>
+</div></header>
+
+<main id="app"></main>
+
+<script>
+(function(){
+  var KEY="absensi-mplb2-v1";
+  var db={siswa:[],absen:{},jamMasuk:"07:00",pass:"kelompok5"};
+  try{var r=localStorage.getItem(KEY);if(r)db=Object.assign(db,JSON.parse(r))}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+  var app=document.getElementById("app");
+  var adminOk=false,tab="rekap",rekapTgl=hariIni(),clockTimer=null,dl=null;
+  var guru=null;
+  try{claude.use("downloads").then(function(x){dl=x}).catch(function(){})}catch(e){}
+
+  function pad(n){return String(n).padStart(2,"0")}
+  function hariIni(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function norm(s){return s.trim().replace(/\s+/g," ").toLowerCase()}
+  function menitDari(jam){var p=jam.split(":");return (+p[0])*60+(+p[1])}
+  function tglPanjang(d){return d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+
+  function go(h){location.hash=h}
+  function route(){
+    clearInterval(clockTimer);
+    var h=location.hash.replace("#","");
+    if(h==="siswa")viewSiswa();
+    else if(h==="admin")viewAdmin();
+    else viewHome();
+  }
+  window.addEventListener("hashchange",route);
+
+  /* ---------- Beranda ---------- */
+  function viewHome(){
+    app.innerHTML='<div class="menu">'+
+      '<a class="card pilih" href="#siswa"><b>Absen Siswa</b><span>Ketik nama kamu untuk absen hari ini</span></a>'+
+      '<a class="card pilih" href="#admin"><b>Halaman Admin</b><span>Login dengan password untuk melihat rekap dan data siswa</span></a>'+
+      '</div>';
+  }
+
+  /* ---------- Siswa ---------- */
+  function viewSiswa(){
+    var opts=db.siswa.slice().sort().map(function(n){return '<option value="'+esc(n)+'">'}).join("");
+    app.innerHTML='<div class="card"><button class="back" id="b">&larr; Kembali</button>'+
+      '<p class="tgl" id="t"></p><p class="jam" id="j"></p>'+
+      '<p class="info">Batas masuk: <b>'+esc(db.jamMasuk)+'</b> WIB</p>'+
+      '<label for="nm">Nama kamu</label>'+
+      '<input type="text" id="nm" list="ds" placeholder="Ketik nama sesuai data siswa" autocomplete="off">'+
+      '<datalist id="ds">'+opts+'</datalist>'+
+      '<button class="pri" id="ok">Absen sekarang</button>'+
+      '<div id="out" role="status"></div></div>';
+    document.getElementById("b").onclick=function(){go("")};
+    function tick(){var d=new Date();
+      document.getElementById("t").textContent=tglPanjang(d);
+      document.getElementById("j").textContent=pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())}
+    tick();clockTimer=setInterval(tick,1000);
+    function absen(){
+      var out=document.getElementById("out"),inp=document.getElementById("nm"),raw=inp.value;
+      if(!norm(raw)){out.innerHTML='<div class="hasil err"><b>Nama belum diisi</b></div>';return}
+      if(!db.siswa.length){out.innerHTML='<div class="hasil err"><b>Data siswa masih kosong</b>Minta admin menambahkan nama siswa dulu.</div>';return}
+      var found=db.siswa.filter(function(n){return norm(n)===norm(raw)})[0];
+      if(!found){out.innerHTML='<div class="hasil err"><b>Nama tidak ditemukan</b>Pastikan penulisan sama dengan data siswa.</div>';return}
+      var tgl=hariIni(),key=norm(found);
+      db.absen[tgl]=db.absen[tgl]||{};
+      var ada=db.absen[tgl][key];
+      if(ada){out.innerHTML='<div class="hasil sudah"><b>'+esc(found)+'</b>Sudah absen hari ini pukul '+esc(ada.jam)+' ('+(ada.telat>0?"Telat "+ada.telat+" menit":"Tepat waktu")+')</div>';return}
+      var d=new Date(),jam=pad(d.getHours())+":"+pad(d.getMinutes());
+      var telat=Math.max(0,menitDari(jam)-menitDari(db.jamMasuk));
+      db.absen[tgl][key]={nama:found,jam:jam,telat:telat};
+      save();inp.value="";
+      out.innerHTML=telat>0
+        ?'<div class="hasil late"><b>Telat '+telat+' menit</b>'+esc(found)+' absen pukul '+jam+'</div>'
+        :'<div class="hasil ok"><b>Tepat waktu</b>'+esc(found)+' absen pukul '+jam+'</div>';
+    }
+    document.getElementById("ok").onclick=absen;
+    document.getElementById("nm").onkeydown=function(e){if(e.key==="Enter")absen()};
+  }
+
+  /* ---------- Admin ---------- */
+  function viewAdmin(){
+    if(!adminOk){
+      app.innerHTML='<div class="card"><button class="back" id="b">&larr; Kembali</button><h2>Login admin</h2>'+
+        '<label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password">'+
+        '<button class="pri" id="lg">Masuk</button><p class="msg err" id="m" role="alert"></p>'+
+        '<p class="note">Password awal: <b>kelompok5</b>. Segera ganti di menu Pengaturan.</p></div>';
+      document.getElementById("b").onclick=function(){go("")};
+      var masuk=function(){
+        if(document.getElementById("pw").value===db.pass){adminOk=true;tab="rekap";viewAdmin()}
+        else document.getElementById("m").textContent="Password salah."};
+      document.getElementById("lg").onclick=masuk;
+      document.getElementById("pw").onkeydown=function(e){if(e.key==="Enter")masuk()};
+      return;
+    }
+    var tabs=[["rekap","Rekap"],["siswa","Data siswa"],["atur","Pengaturan"]];
+    var h='<div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="back" id="b">&larr; Beranda</button><button class="sm" id="lo">Keluar</button></div>'+
+      '<div class="tabs">'+tabs.map(function(t){return '<button data-t="'+t[0]+'" class="'+(tab===t[0]?"on":"")+'">'+t[1]+'</button>'}).join("")+'</div>';
+    h+='<div class="card" id="isi"></div>';
+    app.innerHTML=h;
+    document.getElementById("b").onclick=function(){go("")};
+    document.getElementById("lo").onclick=function(){adminOk=false;viewAdmin()};
+    Array.prototype.forEach.call(app.querySelectorAll(".tabs button"),function(b){b.onclick=function(){tab=b.dataset.t;viewAdmin()}});
+    if(tab==="rekap")tabRekap();else if(tab==="siswa")tabSiswa();else tabAtur();
+  }
+
+  function dataRekap(tgl){
+    var a=db.absen[tgl]||{},rows=[],ok=0,tl=0,bl=0;
+    db.siswa.slice().sort(function(x,y){return x.localeCompare(y)}).forEach(function(n){
+      var e=a[norm(n)];
+      if(!e){rows.push({n:n,jam:"-",st:"Belum absen",c:"none"});bl++}
+      else if(e.telat>0){rows.push({n:n,jam:e.jam,st:"Telat "+e.telat+" mnt",c:"late"});tl++}
+      else{rows.push({n:n,jam:e.jam,st:"Tepat waktu",c:"ok"});ok++}
+    });
+    return {rows:rows,ok:ok,tl:tl,bl:bl};
+  }
+  function tabRekap(){
+    var box=document.getElementById("isi");
+    var r=dataRekap(rekapTgl);
+    box.innerHTML='<h2>Rekap kehadiran</h2><label for="tg">Tanggal</label><input type="date" id="tg" value="'+rekapTgl+'">'+
+      '<div class="sum"><div style="background:var(--ok)">'+r.ok+'<small>Tepat waktu</small></div><div style="background:var(--late)">'+r.tl+'<small>Telat</small></div><div style="background:var(--none)">'+r.bl+'<small>Belum absen</small></div></div>'+
+      '<div class="wrap">'+(r.rows.length?'<table><thead><tr><th>Nama</th><th>Jam</th><th>Status</th></tr></thead><tbody>'+
+      r.rows.map(function(x){return '<tr><td>'+esc(x.n)+'</td><td>'+x.jam+'</td><td><span class="bd '+x.c+'">'+x.st+'</span></td></tr>'}).join("")+'</tbody></table>':'<div class="kosong">Belum ada data siswa. Tambahkan di menu Data siswa.</div>')+'</div>'+
+      (dl&&r.rows.length?'<button class="pri" id="csv">Unduh CSV tanggal ini</button>':"")+'<p class="msg" id="m"></p>';
+    document.getElementById("tg").onchange=function(){rekapTgl=this.value||hariIni();tabRekap()};
+    var c=document.getElementById("csv");
+    if(c)c.onclick=function(){
+      var q=function(x){return '"'+String(x).replace(/"/g,'""')+'"'};
+      var csv=["Nama","Jam","Status"].map(q).join(",")+"\n"+r.rows.map(function(x){return [x.n,x.jam,x.st].map(q).join(",")}).join("\n");
+      dl.save({filename:"absensi-mplb2-"+rekapTgl+".csv",data:new Blob([csv],{type:"text/csv"})}).catch(function(){});
+    };
+  }
+
+  function tabSiswa(){
+    var box=document.getElementById("isi");
+    var list=db.siswa.slice().sort(function(x,y){return x.localeCompare(y)});
+    box.innerHTML='<h2>Data siswa ('+db.siswa.length+')</h2>'+
+      '<label for="bar">Tambah siswa (satu nama per baris)</label><textarea id="bar" placeholder="Contoh:&#10;Ahmad Fauzi&#10;Siti Nurhaliza"></textarea>'+
+      '<button class="pri" id="add">Tambahkan</button><p class="msg" id="m" role="status"></p>'+
+      '<div id="ls">'+(list.length?list.map(function(n,i){return '<div class="li"><span>'+(i+1)+'. '+esc(n)+'</span><button data-n="'+esc(n)+'" aria-label="Hapus '+esc(n)+'">Hapus</button></div>'}).join(""):'<div class="kosong">Belum ada siswa.</div>')+'</div>';
+    document.getElementById("add").onclick=function(){
+      var baru=document.getElementById("bar").value.split("\n").map(function(s){return s.trim().replace(/\s+/g," ")}).filter(Boolean);
+      var n=0;
+      baru.forEach(function(x){if(!db.siswa.some(function(y){return norm(y)===norm(x)})){db.siswa.push(x);n++}});
+      save();tabSiswa();
+      var m=document.getElementById("m");m.textContent=n+" siswa ditambahkan"+(baru.length-n?" ("+(baru.length-n)+" sudah ada)":"")+".";
+    };
+    box.onclick=function(e){
+      var b=e.target.closest("button[data-n]");if(!b)return;
+      if(b.dataset.ask!=="1"){b.dataset.ask="1";b.textContent="Yakin?";return}
+      db.siswa=db.siswa.filter(function(x){return x!==b.dataset.n});save();tabSiswa();
+    };
+  }
+
+  function tabAtur(){
+    var box=document.getElementById("isi");
+    box.innerHTML='<h2>Pengaturan</h2>'+
+      '<label for="jm">Batas jam masuk (lewat dari ini dihitung telat)</label><input type="time" id="jm" value="'+esc(db.jamMasuk)+'">'+
+      '<button class="pri" id="sj">Simpan jam masuk</button><p class="msg" id="m1" role="status"></p>'+
+      '<label for="p1">Ganti password admin</label><input type="password" id="p1" placeholder="Password baru (min. 4 karakter)" autocomplete="new-password">'+
+      '<button class="pri" id="sp">Simpan password</button><p class="msg" id="m2" role="status"></p>'+
+      '<label>Hapus data absensi</label><button class="pri" id="rs" style="background:var(--err);border-color:var(--err)">Hapus semua riwayat absensi</button><p class="msg err" id="m3" role="status"></p>'+
+      '<p class="note">Data tersimpan di browser perangkat ini, jadi absen siswa dan admin sebaiknya memakai perangkat yang sama (misalnya HP atau laptop kelas).</p>';
+    document.getElementById("sj").onclick=function(){
+      var v=document.getElementById("jm").value;
+      if(!v){return}
+      db.jamMasuk=v;save();document.getElementById("m1").textContent="Batas jam masuk disimpan: "+v+".";
+    };
+    document.getElementById("sp").onclick=function(){
+      var v=document.getElementById("p1").value,m=document.getElementById("m2");
+      if(v.length<4){m.className="msg err";m.textContent="Password minimal 4 karakter.";return}
+      db.pass=v;save();document.getElementById("p1").value="";m.className="msg";m.textContent="Password diganti.";
+    };
+    var rs=document.getElementById("rs");
+    rs.onclick=function(){
+      if(rs.dataset.ask!=="1"){rs.dataset.ask="1";rs.textContent="Yakin? Tekan lagi untuk menghapus";return}
+      db.absen={};save();rs.dataset.ask="";rs.textContent="Hapus semua riwayat absensi";document.getElementById("m3").textContent="Riwayat absensi dihapus.";
+    };
+  }
+
+  route();
+})();
+</script>
+</body>
+</html>
